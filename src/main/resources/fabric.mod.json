@@ -1,0 +1,19 @@
+{
+        "schemaVersion": 1,
+        "id": "tickrecorder",
+        "version": "${version}",
+        "name": "TickRecorder",
+        "description": "Records how you play, tick by tick (view direction, movement keys, clicks, hotbar, screens) into a CSV file. Start with /tickrec start. Nothing outside Minecraft and not your name is recorded; no internet connection.",
+        "authors": ["gib_mir_Dias"],
+        "license": "MIT",
+        "environment": "client",
+        "entrypoints": {
+                "client": ["dev.tickrecorder.TickRecorderClient"]
+        },
+        "depends": {
+                "fabricloader": ">=0.16.0",
+                "minecraft": "~26.3",
+                "java": ">=25",
+                "fabric-api": "*"
+        }
+}
