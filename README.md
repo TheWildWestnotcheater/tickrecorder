@@ -10,8 +10,7 @@
 
 ### Wofür sind die Daten?
 
-<!-- TODO: In 2–3 ehrlichen Sätzen: Wer sammelt die Daten, für welches Projekt, was wird damit gemacht? -->
-*(wird noch ergänzt)*
+Die Aufnahmen sind für mich (gib_mir_Dias). Ich trainiere damit eine KI, die von echten Spielern lernen soll, wie Menschen Minecraft spielen.
 
 **Datenschutz:**
 - Die Aufnahmen bleiben auf deinem PC. Du entscheidest, ob und welche Dateien du schickst.
@@ -66,7 +65,7 @@ Die Dateien sind reiner Text (CSV). Du kannst sie mit jedem Texteditor öffnen u
 - **Kein Internet:** Im Code gibt es keine einzige Netzwerkverbindung. Der komplette Code liegt in [`src/main/java/dev/tickrecorder`](src/main/java/dev/tickrecorder) (4 kurze Dateien).
 - **Herkunft der .jar prüfen** (mit der [GitHub CLI](https://cli.github.com)):
   ```
-  gh attestation verify tickrecorder-26.3.jar --repo OWNER/REPO
+  gh attestation verify tickrecorder-26.3.jar --repo TheWildWestnotcheater/tickrecorder
   ```
 - **Prüfsumme vergleichen** (Windows PowerShell): `Get-FileHash tickrecorder-26.3.jar` und mit der `.sha256`-Datei aus dem Release vergleichen.
 - **Selbst bauen:** JDK 25 installieren, dann `./gradlew build` (bzw. `gradlew.bat build`). Die .jar liegt danach in `build/libs/`.
@@ -79,8 +78,7 @@ Die Dateien sind reiner Text (CSV). Du kannst sie mit jedem Texteditor öffnen u
 
 ### What is the data for?
 
-<!-- TODO: 2–3 honest sentences: who collects the data, for which project, what is done with it? -->
-*(to be added)*
+The recordings are for me (gib_mir_Dias). I use them to train an AI that learns from real players how humans play Minecraft.
 
 **Privacy:**
 - Recordings stay on your PC. You decide whether and which files you send.
@@ -135,7 +133,7 @@ The folder is `.minecraft/tickrecordings/` (Prism/MultiMC: `instances/<name>/min
 - **No internet:** The code contains no network connection at all. All of it is in [`src/main/java/dev/tickrecorder`](src/main/java/dev/tickrecorder) (4 short files).
 - **Verify where the jar comes from** (with the [GitHub CLI](https://cli.github.com)):
   ```
-  gh attestation verify tickrecorder-26.3.jar --repo OWNER/REPO
+  gh attestation verify tickrecorder-26.3.jar --repo TheWildWestnotcheater/tickrecorder
   ```
 - **Compare the checksum** with the `.sha256` file from the release.
 - **Build it yourself:** install JDK 25, then run `./gradlew build`. The jar ends up in `build/libs/`.
