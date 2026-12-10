@@ -17,6 +17,24 @@ Die Aufnahmen sind für mich (gib_mir_Dias). Ich trainiere damit eine KI, die vo
 - Statt deines Minecraft-Namens steht in den Dateien nur eine zufällige ID (z. B. `3f9a1c07`).
 - Du kannst jederzeit verlangen, dass deine Aufnahmen gelöscht werden. Nenn dafür einfach deine ID aus `tickrecordings/participant_id.txt`.
 
+### Server-Version (Spieler installieren nichts)
+
+Es gibt auch eine Version, die nur auf dem Server läuft: `tickrecorder-server-26.3.jar`. Spieler installieren dafür **gar nichts**.
+
+- Beim Joinen bekommt jeder Spieler einen Hinweis im Chat.
+- **Aufgenommen wird nur, wer `/record yes` eintippt.** Ohne Zustimmung wird nichts gespeichert.
+
+| Befehl | Was er macht |
+|---|---|
+| `/record info` | Zeigt, was aufgenommen wird |
+| `/record yes` | Zustimmen und Aufnahme starten (bleibt an, auch beim nächsten Joinen) |
+| `/record no` | Aufnahme stoppen (bleibt aus) |
+| `/record status` | Wirst du gerade aufgenommen? |
+| `/record task <name>` | Beschriftet, was du gerade machst |
+| `/record delete` | Aufnahme stoppen und **alle deine Aufnahmen auf dem Server löschen** |
+
+Die Server-Version nimmt dasselbe auf wie der Client-Mod, nur einige Dinge kann ein Server nicht sehen: Mausposition in Menüs, Maus-Empfindlichkeit, ob Minecraft im Vordergrund ist und das eigene Inventar. Dazu kommt dein Ping. Nicht aufgenommen werden Chat, Befehle, dein Name und deine IP-Adresse.
+
 ### Download
 
 Lade die Datei **nur** von der [Releases-Seite](../../releases/latest) herunter. Sie wird dort automatisch von GitHub aus genau diesem Quellcode gebaut. Niemand lädt die .jar von Hand hoch.
@@ -85,6 +103,24 @@ The recordings are for me (gib_mir_Dias). I use them to train an AI that learns 
 - Instead of your Minecraft name, the files only contain a random ID (e.g. `3f9a1c07`).
 - You can ask for your recordings to be deleted at any time. Just give your ID from `tickrecordings/participant_id.txt`.
 
+### Server version (players install nothing)
+
+There is also a version that only runs on the server: `tickrecorder-server-26.3.jar`. Players install **nothing**.
+
+- Every player gets a notice in chat when they join.
+- **Only players who type `/record yes` are recorded.** Without agreeing, nothing is saved.
+
+| Command | What it does |
+|---|---|
+| `/record info` | Shows what is recorded |
+| `/record yes` | Agree and start recording (stays on, also next time you join) |
+| `/record no` | Stop recording (stays off) |
+| `/record status` | Are you being recorded right now? |
+| `/record task <name>` | Labels what you are doing |
+| `/record delete` | Stop and **delete all your recordings on the server** |
+
+The server version records the same as the client mod, except what a server cannot see: the mouse cursor in menus, mouse sensitivity, whether Minecraft is the active window and your own inventory screen. It adds your ping. Not recorded: chat, commands, your name, your IP address.
+
 ### Download
 
 Only download the file from the [Releases page](../../releases/latest). GitHub builds it there automatically from exactly this source code. Nobody uploads the jar by hand.
@@ -137,6 +173,16 @@ The folder is `.minecraft/tickrecordings/` (Prism/MultiMC: `instances/<name>/min
   ```
 - **Compare the checksum** with the `.sha256` file from the release.
 - **Build it yourself:** install JDK 25, then run `./gradlew build`. The jar ends up in `build/libs/`.
+
+## For the server owner
+
+1. Download the Fabric server launcher for **Minecraft 26.3** from https://fabricmc.net/use/server and put it in an empty folder.
+2. Start it once (`java -Xmx2G -jar <launcher>.jar nogui`), then set `eula=true` in `eula.txt`.
+3. Put **Fabric API** (26.3) and `tickrecorder-server-26.3.jar` into the `mods` folder and start the server again.
+4. Make it reachable, e.g. with a playit.gg tunnel to `127.0.0.1:25565`.
+
+Recordings are in `tickrecordings/recording_*.csv`, one file per player and session, named after a random ID.
+`tickrecordings/participants.csv` links those IDs to players. It is needed for `/record delete`. **Keep it private and never share it.**
 
 ## License
 
