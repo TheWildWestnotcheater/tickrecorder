@@ -1,0 +1,12 @@
+{
+        "required": true,
+        "minVersion": "0.8",
+        "package": "dev.tickrecorder.server.mixin",
+        "compatibilityLevel": "JAVA_25",
+        "mixins": [
+                "PacketListenerMixin"
+        ],
+        "injectors": {
+                "defaultRequire": 1
+        }
+}

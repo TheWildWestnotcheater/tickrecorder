@@ -1,8 +1,9 @@
-# Builds the mod on GitHub's servers from the code in this repository.
-# Every push: build and keep the jar as a download on the Actions run.
-# Push to main with a new version in gradle.properties (or a tag like v1.2.0):
-# sign the build provenance and publish a GitHub Release with the jar and its
-# SHA-256 checksum. Nobody uploads a jar by hand.
+# Builds both mods on GitHub's servers from the code in this repository.
+# Every push: build the client mod and the server mod, start a real Fabric test server
+# with the server mod, and keep the jars as a download on the Actions run.
+# Push to main with a new version in gradle.properties (or a tag like v1.3.0):
+# sign the build provenance and publish a GitHub Release with both jars and their
+# SHA-256 checksums. Nobody uploads a jar by hand.
 name: Build
 
 on:
@@ -31,13 +32,39 @@ jobs:
       # also checks that gradle-wrapper.jar is the official one
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build
+      - name: Build client mod
         run: ./gradlew build --no-daemon
 
-      - name: Checksum
+      - name: Build server mod
+        working-directory: server
+        run: ./gradlew build --no-daemon
+
+      - name: Test - start a Fabric server with the server mod
+        working-directory: server
         run: |
-          cd build/libs
-          sha256sum tickrecorder-26.3.jar | tee tickrecorder-26.3.jar.sha256
+          mkdir -p run && echo "eula=true" > run/eula.txt
+          ./gradlew runServer --no-daemon --console=plain > ../server-test.log 2>&1 &
+          for i in $(seq 1 180); do
+            if grep -qE "Done \(|BUILD FAILED|Exception in thread" ../server-test.log; then break; fi
+            sleep 2
+          done
+          sleep 5
+          pkill -f fabric || true
+          pkill -f GradleWrapperMain || true
+          sleep 3
+          echo "------ last lines of the server log ------"
+          tail -n 80 ../server-test.log
+          echo "------------------------------------------"
+          grep -q "Done (" ../server-test.log || { echo "::error::Test server did not start"; exit 1; }
+          grep -q "server mod ready (mixins applied)" ../server-test.log || { echo "::error::Server mod did not load correctly"; exit 1; }
+          echo "Test server started with the mod."
+
+      - name: Checksums
+        run: |
+          mkdir -p dist
+          cp build/libs/tickrecorder-26.3.jar server/build/libs/tickrecorder-server-26.3.jar dist/
+          cd dist
+          for f in *.jar; do sha256sum "$f" | tee "$f.sha256"; done
 
       - name: New version?
         id: ver
@@ -58,13 +85,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: tickrecorder-26.3
-          path: build/libs/tickrecorder-26.3.jar*
+          path: dist/*
 
       - name: Sign build provenance
         if: steps.ver.outputs.release == 'true'
         uses: actions/attest-build-provenance@v2
         with:
-          subject-path: build/libs/tickrecorder-26.3.jar
+          subject-path: dist/*.jar
 
       - name: Publish release
         if: steps.ver.outputs.release == 'true'
@@ -73,15 +100,14 @@ jobs:
           tag_name: ${{ steps.ver.outputs.tag }}
           name: TickRecorder ${{ steps.ver.outputs.tag }} (Minecraft 26.3)
           target_commitish: ${{ github.sha }}
-          files: |
-            build/libs/tickrecorder-26.3.jar
-            build/libs/tickrecorder-26.3.jar.sha256
+          files: dist/*
           body: |
-            Built automatically by GitHub Actions from the code at this tag. No file was uploaded by hand.
+            Built automatically by GitHub Actions from the code at this commit. No file was uploaded by hand.
 
-            **SHA-256:** see `tickrecorder-26.3.jar.sha256`
+            - **tickrecorder-26.3.jar** - for players (client mod, goes into your own `mods` folder)
+            - **tickrecorder-server-26.3.jar** - for the server owner only (players install nothing; only players who type `/record yes` are recorded)
 
-            Check that this jar really comes from this repository (needs the GitHub CLI):
+            Checksums: the `.sha256` files. Check that a jar really comes from this repository (needs the GitHub CLI):
             ```
-            gh attestation verify tickrecorder-26.3.jar --repo ${{ github.repository }}
+            gh attestation verify tickrecorder-server-26.3.jar --repo ${{ github.repository }}
             ```
