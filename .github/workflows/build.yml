@@ -41,8 +41,8 @@ jobs:
           for j in $(find ~/.gradle ~/.cache -name "*.jar" -path "*minecraft*" 2>/dev/null); do
             if unzip -l "$j" 2>/dev/null | grep -q "net/minecraft/server/network/ServerGamePacketListenerImpl.class"; then
               echo "JAR: $j"
-              unzip -l "$j" | grep -oE "net/minecraft/network/protocol/game/Serverbound[A-Za-z]*(Swing|Animate|Arm|Attack|Hand)[A-Za-z]*\.class" | sort -u | sed 's/^/DIAG CLASS /'
-              javap -cp "$j" -p net.minecraft.server.network.ServerGamePacketListenerImpl | grep -E "handle(Animate|Swing|Attack|Container|Interact|UseItem)" | sed 's/^/DIAG METHOD /'
+              unzip -l "$j" | grep -oE "net/minecraft/network/protocol/game/Serverbound[A-Za-z]*[A-Za-z]*\.class" | sort -u | sed 's/^/DIAG CLASS /'
+              javap -cp "$j" -p net.minecraft.server.network.ServerGamePacketListenerImpl | grep -E " handle" | sed 's/^/DIAG METHOD /'
               break
             fi
           done
