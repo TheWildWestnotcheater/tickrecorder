@@ -3,7 +3,7 @@ package dev.tickrecorder.server.mixin;
 import dev.tickrecorder.server.Recorder;
 import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.network.protocol.game.ServerboundContainerClickPacket;
-import net.minecraft.network.protocol.game.ServerboundSwingPacket;
+import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,8 +22,8 @@ public abstract class PacketListenerMixin {
     @Shadow
     public ServerPlayer player;
 
-    @Inject(method = "handleAnimate", at = @At("HEAD"))
-    private void tickrecorder$swing(ServerboundSwingPacket packet, CallbackInfo ci) {
+    @Inject(method = "handlePunch", at = @At("HEAD"))
+    private void tickrecorder$swing(ServerboundPunchPacket packet, CallbackInfo ci) {
         Recorder.onSwing(player);
     }
 
