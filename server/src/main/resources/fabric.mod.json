@@ -3,7 +3,7 @@
         "id": "tickrecorder_server",
         "version": "${version}",
         "name": "TickRecorder Server",
-        "description": "Server-side version of TickRecorder. Records how players play (movement, view direction, movement keys, clicks, hotbar, menus) into CSV files - only for players who agree with /record yes. Players install nothing. No internet connection.",
+        "description": "Server-side version of TickRecorder. Records how players play (movement, view direction, movement keys, clicks, hotbar, menus) into CSV files - only between /record start and /record stop. Players install nothing. No internet connection.",
         "authors": ["gib_mir_Dias"],
         "contact": {
                 "sources": "https://github.com/TheWildWestnotcheater/tickrecorder"

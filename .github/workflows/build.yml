@@ -105,7 +105,7 @@ jobs:
             Built automatically by GitHub Actions from the code at this commit. No file was uploaded by hand.
 
             - **tickrecorder-26.3.jar** - for players (client mod, goes into your own `mods` folder)
-            - **tickrecorder-server-26.3.jar** - for the server owner only (players install nothing; only players who type `/record yes` are recorded)
+            - **tickrecorder-server-26.3.jar** - for the server owner only (players install nothing; players are recorded only between `/record start` and `/record stop`)
 
             Checksums: the `.sha256` files. Check that a jar really comes from this repository (needs the GitHub CLI):
             ```

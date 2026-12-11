@@ -21,14 +21,13 @@ Die Aufnahmen sind für mich (gib_mir_Dias). Ich trainiere damit eine KI, die vo
 
 Es gibt auch eine Version, die nur auf dem Server läuft: `tickrecorder-server-26.3.jar`. Spieler installieren dafür **gar nichts**.
 
-- Beim Joinen bekommt jeder Spieler einen Hinweis im Chat.
-- **Aufgenommen wird nur, wer `/record yes` eintippt.** Ohne Zustimmung wird nichts gespeichert.
+- **Aufgenommen wird nur zwischen `/record start` und `/record stop`.** Wer den Server verlässt, wird automatisch nicht mehr aufgenommen.
 
 | Befehl | Was er macht |
 |---|---|
 | `/record info` | Zeigt, was aufgenommen wird |
-| `/record yes` | Zustimmen und Aufnahme starten (bleibt an, auch beim nächsten Joinen) |
-| `/record no` | Aufnahme stoppen (bleibt aus) |
+| `/record start` | Aufnahme starten |
+| `/record stop` | Aufnahme stoppen (Verlassen des Servers stoppt sie auch) |
 | `/record status` | Wirst du gerade aufgenommen? |
 | `/record task <name>` | Beschriftet, was du gerade machst |
 | `/record delete` | Aufnahme stoppen und **alle deine Aufnahmen auf dem Server löschen** |
@@ -107,14 +106,13 @@ The recordings are for me (gib_mir_Dias). I use them to train an AI that learns 
 
 There is also a version that only runs on the server: `tickrecorder-server-26.3.jar`. Players install **nothing**.
 
-- Every player gets a notice in chat when they join.
-- **Only players who type `/record yes` are recorded.** Without agreeing, nothing is saved.
+- **Players are only recorded between `/record start` and `/record stop`.** Leaving the server stops it too.
 
 | Command | What it does |
 |---|---|
 | `/record info` | Shows what is recorded |
-| `/record yes` | Agree and start recording (stays on, also next time you join) |
-| `/record no` | Stop recording (stays off) |
+| `/record start` | Start recording |
+| `/record stop` | Stop recording (leaving the server stops it too) |
 | `/record status` | Are you being recorded right now? |
 | `/record task <name>` | Labels what you are doing |
 | `/record delete` | Stop and **delete all your recordings on the server** |

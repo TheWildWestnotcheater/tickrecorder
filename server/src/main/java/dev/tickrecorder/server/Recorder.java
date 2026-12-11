@@ -29,7 +29,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Writes one CSV line per server tick for every online player who agreed with /record yes.
+ * Writes one CSV line per server tick for every online player between /record start and /record stop.
  * Same columns as the client mod, so both kinds of recordings can be read the same way. Columns the server
  * cannot know stay empty (mouse_x, mouse_y, focus; mouse_step in the header). Two columns are added at the end:
  * <pre>
@@ -59,7 +59,7 @@ public final class Recorder {
     private Recorder() {}
 
     static final String FOLDER = "tickrecordings";
-    static final String VERSION = "1.3.0";
+    static final String VERSION = "1.4.0";
 
     private static final class Session {
         final Path file;
